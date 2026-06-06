@@ -1,0 +1,166 @@
+export const DEFAULT_CATEGORIES = [
+  {
+    name: "餐饮",
+    icon: "🍜",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "早餐", icon: "🥐", type: "EXPENSE" as const },
+      { name: "午餐", icon: "🍔", type: "EXPENSE" as const },
+      { name: "晚餐", icon: "🍜", type: "EXPENSE" as const },
+      { name: "外卖", icon: "🥟", type: "EXPENSE" as const },
+      { name: "零食", icon: "🍰", type: "EXPENSE" as const },
+      { name: "饮品", icon: "🧋", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "交通",
+    icon: "🚗",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "公交", icon: "🚌", type: "EXPENSE" as const },
+      { name: "地铁", icon: "🚇", type: "EXPENSE" as const },
+      { name: "打车", icon: "🚕", type: "EXPENSE" as const },
+      { name: "火车/飞机", icon: "🚄", type: "EXPENSE" as const },
+      { name: "加油", icon: "⛽", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "居住",
+    icon: "🏠",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "房租/房贷", icon: "🏠", type: "EXPENSE" as const },
+      { name: "水电燃气", icon: "💡", type: "EXPENSE" as const },
+      { name: "物业", icon: "🔧", type: "EXPENSE" as const },
+      { name: "维修", icon: "🔨", type: "EXPENSE" as const },
+      { name: "家居", icon: "🛋️", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "购物",
+    icon: "🛒",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "衣物", icon: "👕", type: "EXPENSE" as const },
+      { name: "美妆", icon: "💄", type: "EXPENSE" as const },
+      { name: "数码", icon: "📱", type: "EXPENSE" as const },
+      { name: "游戏", icon: "🎮", type: "EXPENSE" as const },
+      { name: "书籍", icon: "📚", type: "EXPENSE" as const },
+      { name: "日用", icon: "🧴", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "娱乐",
+    icon: "🎮",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "电影", icon: "🎬", type: "EXPENSE" as const },
+      { name: "音乐", icon: "🎵", type: "EXPENSE" as const },
+      { name: "游戏充值", icon: "🎮", type: "EXPENSE" as const },
+      { name: "KTV", icon: "🎤", type: "EXPENSE" as const },
+      { name: "运动健身", icon: "🏋️", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "医疗",
+    icon: "🏥",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "药品", icon: "💊", type: "EXPENSE" as const },
+      { name: "就诊", icon: "🏥", type: "EXPENSE" as const },
+      { name: "牙科", icon: "🦷", type: "EXPENSE" as const },
+      { name: "眼科", icon: "👁️", type: "EXPENSE" as const },
+      { name: "体检", icon: "🩺", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "旅行",
+    icon: "✈️",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "酒店", icon: "🏨", type: "EXPENSE" as const },
+      { name: "门票", icon: "🎫", type: "EXPENSE" as const },
+      { name: "机票", icon: "✈️", type: "EXPENSE" as const },
+      { name: "交通", icon: "🚠", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "教育",
+    icon: "📚",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "书籍", icon: "📖", type: "EXPENSE" as const },
+      { name: "课程培训", icon: "🎓", type: "EXPENSE" as const },
+      { name: "在线学习", icon: "💻", type: "EXPENSE" as const },
+      { name: "考试报名", icon: "📝", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "个人",
+    icon: "💇",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "理发", icon: "💇", type: "EXPENSE" as const },
+      { name: "美甲", icon: "💅", type: "EXPENSE" as const },
+      { name: "按摩", icon: "💆", type: "EXPENSE" as const },
+      { name: "日用品", icon: "🪒", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "人情",
+    icon: "🎁",
+    type: "EXPENSE" as const,
+    children: [
+      { name: "礼物", icon: "🎁", type: "EXPENSE" as const },
+      { name: "红包", icon: "🧧", type: "EXPENSE" as const },
+      { name: "聚会", icon: "🍷", type: "EXPENSE" as const },
+      { name: "鲜花", icon: "💐", type: "EXPENSE" as const },
+    ],
+  },
+  {
+    name: "其他",
+    icon: "📦",
+    type: "EXPENSE" as const,
+    children: [{ name: "其他支出", icon: "❓", type: "EXPENSE" as const }],
+  },
+  {
+    name: "工资",
+    icon: "💼",
+    type: "INCOME" as const,
+    children: [
+      { name: "月薪", icon: "💰", type: "INCOME" as const },
+      { name: "奖金", icon: "🎉", type: "INCOME" as const },
+      { name: "补贴", icon: "💳", type: "INCOME" as const },
+    ],
+  },
+  {
+    name: "投资",
+    icon: "📈",
+    type: "INCOME" as const,
+    children: [
+      { name: "基金", icon: "📈", type: "INCOME" as const },
+      { name: "股票", icon: "💹", type: "INCOME" as const },
+      { name: "利息", icon: "💵", type: "INCOME" as const },
+    ],
+  },
+  {
+    name: "其他收入",
+    icon: "🎁",
+    type: "INCOME" as const,
+    children: [
+      { name: "红包", icon: "🧧", type: "INCOME" as const },
+      { name: "退款", icon: "🔄", type: "INCOME" as const },
+      { name: "兼职", icon: "💪", type: "INCOME" as const },
+      { name: "其他", icon: "🪙", type: "INCOME" as const },
+    ],
+  },
+];
+
+export const DEFAULT_TAGS = [
+  { name: "报销", color: "#22c55e" },
+  { name: "紧急", color: "#ef4444" },
+  { name: "家庭", color: "#f59e0b" },
+  { name: "个人", color: "#6366f1" },
+  { name: "旅行", color: "#06b6d4" },
+  { name: "礼物", color: "#ec4899" },
+];

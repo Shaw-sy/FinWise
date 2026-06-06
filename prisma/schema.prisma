@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── 枚举 ───
+
+enum AccountType {
+  CASH
+  BANK
+  E_WALLET
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+  REFUND
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+enum BudgetPeriod {
+  MONTHLY
+  WEEKLY
+  YEARLY
+  CUSTOM
+}
+
+// ─── 用户 ───
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  passwordHash  String
+  name          String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  accounts      Account[]
+  categories    Category[]
+  budgets       Budget[]
+  tags          Tag[]
+  transactions  Transaction[]
+  deletedItems  RecycleBin[]
+}
+
+// ─── 账户 ───
+
+model Account {
+  id              String          @id @default(cuid())
+  userId          String
+  name            String
+  type            AccountType
+  currency        String          @default("CNY")
+  balance         Decimal         @default(0)
+  initialBalance  Decimal         @default(0)
+  initialDate     DateTime?
+  icon            String?         @default("💰")
+  color           String?         @default("#6366f1")
+  sortOrder       Int             @default(0)
+  isDeleted       Boolean         @default(false)
+  deletedAt       DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  user            User            @relation(fields: [userId], references: [id])
+  transactionsFrom Transaction[]  @relation("FromAccount")
+  transactionsTo   Transaction[]  @relation("ToAccount")
+
+  @@unique([userId, name])
+  @@index([userId, isDeleted])
+}
+
+// ─── 分类 ───
+
+model Category {
+  id            String          @id @default(cuid())
+  userId        String
+  parentId      String?
+  name          String
+  icon          String          @default("📁")
+  type          CategoryType
+  sortOrder     Int             @default(0)
+  isSystem      Boolean         @default(false)
+  isDeleted     Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id])
+  parent        Category?       @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children      Category[]      @relation("CategoryHierarchy")
+  transactions  Transaction[]
+  budgets       Budget[]
+
+  @@unique([userId, parentId, name])
+  @@index([userId, parentId])
+}
+
+// ─── 交易 ───
+
+model Transaction {
+  id            String          @id @default(cuid())
+  userId        String
+  accountId     String
+  toAccountId   String?
+  categoryId    String
+  type          TransactionType
+  amount        Decimal         @db.Decimal(12, 2)
+  currency      String          @default("CNY")
+  date          DateTime
+  note          String?
+  isReimbursed  Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id])
+  account       Account         @relation("FromAccount", fields: [accountId], references: [id])
+  toAccount     Account?        @relation("ToAccount", fields: [toAccountId], references: [id])
+  category      Category        @relation(fields: [categoryId], references: [id])
+  tags          TagOnTransaction[]
+
+  @@index([userId, accountId, date])
+  @@index([userId, categoryId, date])
+  @@index([userId, date])
+}
+
+// ─── 标签 ───
+
+model Tag {
+  id            String              @id @default(cuid())
+  userId        String
+  name          String
+  color         String              @default("#6366f1")
+  createdAt     DateTime            @default(now())
+
+  user          User                @relation(fields: [userId], references: [id])
+  transactions  TagOnTransaction[]
+
+  @@unique([userId, name])
+}
+
+model TagOnTransaction {
+  transactionId String
+  tagId         String
+
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  tag           Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([transactionId, tagId])
+}
+
+// ─── 预算 ───
+
+model Budget {
+  id            String          @id @default(cuid())
+  userId        String
+  categoryId    String
+  period        BudgetPeriod
+  amount        Decimal         @db.Decimal(12, 2)
+  startDate     DateTime?
+  endDate       DateTime?
+  month         Int?
+  week          Int?
+  year          Int
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  user          User            @relation(fields: [userId], references: [id])
+  category      Category        @relation(fields: [categoryId], references: [id])
+
+  @@unique([userId, categoryId, period, year, month, week])
+  @@index([userId, year, month])
+}
+
+// ─── 回收站 ───
+
+model RecycleBin {
+  id            String          @id @default(cuid())
+  userId        String
+  entityType    String
+  entityId      String
+  data          Json
+  expiredAt     DateTime
+  createdAt     DateTime        @default(now())
+
+  user          User            @relation(fields: [userId], references: [id])
+
+  @@index([userId, expiredAt])
+}
